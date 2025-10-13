@@ -46,18 +46,15 @@ javascript:(function(){
     if(!dur){console.log("No duration found"); return;}
     const arr=loadList(); arr.push(dur); saveList(arr);
     updateInfo();
-    console.log("Saved duration: "+formatTime(dur)); // logs in console instead of popup
+    console.log("Saved duration: "+formatTime(dur));
   }
-  function exportDurations(){
+  function subtractDuration(){
     const arr=loadList();
-    if(!arr.length){console.log("No durations saved"); return;}
-    const text=arr.map(d=>formatTime(d)).join(",");
-    const blob=new Blob([text],{type:"text/plain"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url; a.download="video_durations.txt";
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
+    if(!arr.length){console.log("No durations to remove"); return;}
+    const removed=arr.pop();
+    saveList(arr);
+    updateInfo();
+    console.log("Removed duration: "+formatTime(removed));
   }
   function clearList(){
     if(!confirm("Clear saved durations?")) return;
@@ -99,7 +96,7 @@ javascript:(function(){
 
   panel.appendChild(makeBtn("Trigger",triggerNext));
   panel.appendChild(makeBtn("Save Duration",saveDuration));
-  panel.appendChild(makeBtn("Export",exportDurations));
+  panel.appendChild(makeBtn("Subtract Duration",subtractDuration)); // NEW BUTTON
   panel.appendChild(makeBtn("Clear List",clearList));
   panel.appendChild(makeBtn("Show Total",showTotal));
 
